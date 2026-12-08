@@ -1,0 +1,8 @@
+{
+  "name": "Remix OLCEA Dashboard",
+  "description": "Interaktivt dashboard og storskærmspræsentation for OLCEA med dagsoverblik, månedsoverblik, supplerende statistik, analyse og målkonfiguration (demoversion med fiktive data).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

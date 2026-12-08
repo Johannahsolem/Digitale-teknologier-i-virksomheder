@@ -1,0 +1,271 @@
+# OLCEA DASHBOARD – VERSION 1.0
+## Interactive recreation of OLCEA's original dashboard proposal
+
+We are starting a completely new React and TypeScript web application from scratch. The attached Dashboard PDF (Dashboard(3).pdf, six pages) is OLCEA's own dashboard proposal. Any attached screenshots of pages 1–5 are additional visual references.
+
+We have previously experimented with CRM dashboard prototypes, but they became unnecessarily complex and moved too far away from OLCEA's own design. Do not reuse or recreate those earlier prototypes.
+
+YOUR TASK IS NOT TO DESIGN A NEW DASHBOARD. Transform OLCEA's existing PDF design into a working, interactive web application. Treat it as an approved visual specification.
+
+## 1. NON-NEGOTIABLE DESIGN PRIORITIES
+
+This is a UI implementation task, not a UI design task. Follow these priorities:
+1. Visual fidelity to the original PDF.
+2. Fidelity to its original Danish wording.
+3. Simplicity, readability and usability.
+4. Functional interactivity.
+5. Internal data consistency and transparent demonstration data.
+6. Maintainable architecture for future data integration.
+
+Study all six pages, particularly the actual images and layout of pages 1–5, not just extracted text. Match the placement, relative dimensions, alignment, spacing, typography, colors, borders, headings, tables, chart types, legends, card proportions and information hierarchy. Do not modernize, summarize, simplify or creatively reinterpret the visual reference. Do not introduce extra icons, features or charts. The result should look as though OLCEA's PDF has been turned directly into a working website. Do not render the PDF as a static image or iframe: implement native interactive components.
+
+Preserve the original Danish terminology and supporting text wherever possible, except statements falsely implying a real CRM or booking integration. Do not sacrifice truthful data presentation for visual fidelity. Compare each completed view directly against its corresponding PDF page and explain significant deviations. Where the written instructions below and the PDF differ visually, follow the PDF unless an explicit functional requirement below supersedes it.
+
+## 2. DEMONSTRATION DATA AND SCOPE
+
+For this first version, use the fictional example figures supplied in the PDF. Do not incorporate actual historical OLCEA datasets yet. Initial day: Friday 6 November 2026. Initial month: November 2026. Initial heatmap period: week 45. These are fixed demonstration dates, not the current system date.
+
+Show one discreet global label: “Demoversion · Fiktive data”. Do not repeat long source explanations on every card. Generate additional deterministic synthetic data only where necessary to support interactions. Treat the daily and monthly reference figures as separate demonstration snapshots where their relationship has not been established; do not invent a verified cohort or silently alter reference numbers to reconcile unrelated datasets.
+
+No production backend, real CRM connection, booking-system integration, telephone integration, authentication or real patient data is required. Prepare the application so later historical data can be added without redesigning the user interface.
+
+## 3. ONE DASHBOARD, TWO PRESENTATION MODES
+
+Create ONE coherent application, not two independent dashboards. Share data, KPI definitions, calculations, React components, graphs, tables, colors and terminology between the administration interface and the large-screen presentation.
+
+Administration: a compact dark indigo-blue sidebar with text-based navigation: Dagsoverblik, Månedsoverblik, Valgfri visning, Indstillinger. Dagsoverblik is the default landing page. Employees can navigate, filter by date/period, service, channel, department and seller, explore statistics and configure targets and presentation settings. Do not add separate Drift or Ledelse modes.
+
+Storskærm: a single button labelled exactly “Storskærm” in the upper-right corner of administration, optionally with a small monitor icon. Do not label it “Åbn storskærm” or duplicate it in the sidebar. Clicking must open a dedicated presentation route in a NEW browser tab, keeping administration open in the original tab. The new tab can be dragged onto an external monitor and manually made fullscreen. Provide discreet enter/exit fullscreen controls; never force fullscreen automatically. Hide the administrative sidebar, filters, editing controls and settings panels. Reuse the same dashboard visual components and preserve their relative placement, but use the full available screen width and improve readability at a distance. Do not substitute a different or simplified set of KPIs. Presentation can rotate independently of the administration tab. It must remain usable while employees browse administration.
+
+## 4. SYNCHRONIZATION AND SEPARATE FILTER STATES
+
+Use localStorage and storage events and/or BroadcastChannel to synchronize shared settings across tabs on the same browser and application origin. Shared target values, thresholds, component visibility and rotation settings must update the already-open Storskærm tab automatically without reloading. Persist settings through browser refreshes. Ordinary administrative filters must NOT change the shared large-screen presentation. Maintain independent administrative filters and presentation filters; configure presentation filters in Indstillinger. Default presentation scope is all departments, services, channels and sellers. Indicate non-default presentation scope discreetly. This is local prototype synchronization only; do not claim cross-device/user synchronization or a production backend.
+
+## 5. DESIGN SYSTEM
+
+Use the actual PDF appearance: dark indigo-blue navigation, light lavender-grey background, white compact content panels, dark indigo headings, conventional readable sans-serif typography, prominent dark KPI values, colored vertical KPI accents, compact tables, modest corner radii, green/yellow/red performance colors, and consistent individual department colors. Derive colors and proportions from the supplied reference. No generic SaaS styling, monospace KPI font, gradients, glassmorphism, oversized rounded cards, heavy shadows, decorative illustrations, excessive icons, whitespace or explanations. Do not reproduce printable blank page margins.
+
+Make the administration responsive. Optimize presentation for 1920 × 1080 and 1280 × 720. No vertical scrolling in ordinary full-screen presentation at these resolutions; avoid making text excessively small. Preserve the two-column daily layout and full-width dominant monthly target bars.
+
+## 6. DEPARTMENTS AND FILTERS
+
+All seven OLCEA departments must be selectable, with centralized naming and colors:
+- Aarhus C – green
+- Odense C – brown
+- Slagelse – dark indigo-blue
+- Aabenraa – dark green
+- Ringe – turquoise
+- Holstebro – purple
+- Fredericia – medium blue
+
+The PDF contains figures for only the first five departments. Preserve all its original totals and department contributions; do not redistribute them. Holstebro and Fredericia must be available in filters and department configuration but show an explicit “Ingen data” state until data is supplied, not invented zero activity or capacity. Their targets are initially unset. Department colors represent identity, not performance. Do not overcrowd the default reference charts with empty series.
+
+Recreate the filter bar, using the exact labels Ydelse, Kanal, Afdeling, Sælger. Add a compact period/date selector where relevant. Initially all filters are “Alle”. Preserve administrative filters when navigating between relevant views. Reset secondary filters without resetting the selected date/month. Include functional options:
+- Ydelse: Forundersøgelse linse; Forundersøgelse øjenlåg; Forundersøgelse øjenlægeundersøgelse.
+- Kanal: Google annoncer; Meta annoncer; Henvisning fra læge; Direkte / organisk; Telefon; Andet.
+- Afdeling: all seven departments above.
+- Sælger: Linnea, Mette, Berit, Ellen, Ditte, Camilla, Natasja, Anna (reference names and fictional performance only, never verified employee performance).
+
+No decorative filters. Generate consistent fictional detail where necessary for meaningful filtering. When a metric cannot meaningfully be filtered, explain the limitation briefly or disable the incompatible filter for it. Do not invent targets for unsupported seller/channel/combined breakdowns; show the filtered result without a target percentage if a matching target is unavailable.
+
+## 7. PAGE 1 – SKÆRM 1 · DAGSOVERBLIK
+
+Recreate page 1 as closely as possible, including exact layout and wording. Show Friday 6 November as the initial selected demonstration date. In administration show the global filter bar; presentation hides administration controls.
+
+Four aligned KPI cards, using the original white cards and colored left accents:
+- “Nye leads i dag”: 22. Supporting text: “12 selvhenvendelser · 4 manuelt oprettet · 6 fra online booking”. Yellow accent. Creation method is distinct from marketing channel.
+- “Kontaktet i dag”: 15 af 22. “68 % · mål 20 · medium”. Yellow accent. Contact rate = 15/22, while performance status = 15/20 (75%). Keep those calculations separate.
+- “Ringet til i dag”: 21 opkald. “Ringer op på leads der ikke er booket”. Yellow accent. Calls are attempts, not necessarily unique leads or telephone-system calls.
+- “Booket ind i dag”: 4 / 10. “40 % · ikke god”. Red accent.
+
+Do not add any other primary KPI cards.
+
+Main content: two columns, same proportions as PDF. LEFT: Ringet til vs. booket · sidste 5 dage at top; Afvisningsårsager · forundersøgelse · i dag below. RIGHT: Ringerunde · ligger i kø (ikke booket), Sælger i dag, Forundersøgelse pr. afdeling · i dag. Do not rearrange into unrelated cards or a long vertical layout.
+
+### Ringet til vs. booket
+Heading: “RINGET TIL VS. BOOKET · SIDSTE 5 DAGE”. Reproduce grouped dark-indigo and yellow bars, numbers above bars, weekday labels, legend “Ringet til” / “Booket ind”, and chart-specific Ydelse dropdown (local to this chart, constrained by global filters). Default values:
+Dag | Ringet til | Booket ind
+Man | 38 | 6
+Tir | 44 | 8
+Ons | 40 | 7
+Tor | 46 | 9
+Fre (i dag) | 21 | 4
+Reproduce the weekend information box: “Weekend: mandag kl. 08 viser alle nye leads fra lør.–søn. Dem Anna eller Natasja har kontaktet i weekenden vises som kontaktet. Mandag: 31 nye, 7 kontaktet i weekenden.” Where practical implement a separate fictional Monday example with weekend carryover, without double-counting monthly totals or changing actual simulated event dates. Do not pretend to fetch CRM data.
+
+### Ringerunde
+Heading: “RINGERUNDE · LIGGER I KØ (IKKE BOOKET)”. Five compact horizontal cards exactly as in PDF:
+1. gang: 9; 2. gang: 6; 3. gang: 3; 4. gang: 2; 5. gang: 1.
+“I alt 21 leads i ringerunden. Lead der er ringet 5 gange vises som 5. gang.” For this demonstration interpret the fifth bucket as five or more attempts. Exclude booked or definitively closed leads and avoid double counting. Do not add another card or alternative funnel layout.
+
+### Sælger i dag
+Heading: “SÆLGER I DAG”. Compact native table:
+Sælger | Kontaktet | Booket
+Linnea | 3 | 1
+Mette | 3 | 1
+Berit | 2 | 1
+Ellen | 2 | 0
+Ditte | 2 | 0
+Camilla | 1 | 1
+Natasja | 1 | 0
+Anna | 1 | 0
+Use the original demonstration figures. No profiles, avatars, medals, ranks, gamification or extra employee pages. Allow the table to be hidden on Storskærm.
+
+### Afvisningsårsager
+Heading: “AFVISNINGSÅRSAGER · FORUNDERSØGELSE · I DAG”. Match the reference table with Årsag, Fordeling, Antal and % columns, and purple-blue horizontal bars.
+Ingen interesse i behandlingen | 3 | 33 %
+Booket andetsteds | 2 | 22 %
+Ikke tilgængelig ved gentagne opkald | 2 | 22 %
+For langt til afdelingen | 1 | 11 %
+Pris / økonomi | 1 | 11 %
+“Rangeret efter antal. 9 nej i dag. Procenter er afrundet.” Use selected day's rejections, not monthly totals. Active follow-up is not a final rejection.
+
+### Forundersøgelse pr. afdeling
+Heading: “FORUNDERSØGELSE PR. AFDELING · I DAG”. Compact table with colored dots beside department names:
+Afdeling | Ledige tider | Booket | % booket | Afvist
+Aarhus C | 22 | 2 | 9 % | 3
+Odense C | 16 | 1 | 6 % | 2
+Slagelse | 12 | 0 | 0 % | 1
+Aabenraa | 11 | 1 | 9 % | 2
+Ringe | 8 | 0 | 0 % | 1
+I alt | 69 | 4 | 6 % | 9
+Preserve the visual appearance. For this demonstration interpret “Ledige tider” as the original offered capacity used to calculate the booking percentage, not remaining capacity. Explain this interpretation in a short tooltip. Replace the reference's integration claim with truthful demo wording. Holstebro and Fredericia have no supplied data and do not contribute to these totals.
+
+## 8. PAGE 2 – SKÆRM 2 · MÅNEDSOVERBLIK · NOVEMBER 2026
+
+Recreate page 2 directly. Same global filter bar in administration. Four white KPI cards with large dark numbers and colored left accents:
+Forundersøgelse linse | 41 / 60 | 68 % · ikke god
+Forundersøgelse øjenlåg | 92 / 100 | 92 % · god
+Forundersøgelse øjenlægeundersøgelse | 36 / 50 | 72 % · medium
+Samlet | 169 / 210 | 80 % · medium
+Do not add or substitute generic lead metrics, revenue or operation conversion cards.
+
+### Booket mod mål, fordelt på afdeling
+Heading: “BOOKET MOD MÅL, FORDELT PÅ AFDELING · SAMLET 169 AF 210 · 80 %” (update dynamically). This is the dominant visual component; reproduce the large horizontal clinic-colored stacked target bars almost one-to-one. They must occupy nearly the whole available content width. Do not place a lead-source chart next to them or replace them with small cards.
+Afdeling | Linse | Øjenlåg | Øjenlægeundersøgelse
+Aarhus C | 16 | 30 | 16
+Odense C | 9 | 22 | 7
+Slagelse | 6 | 12 | 6
+Aabenraa | 6 | 15 | 4
+Ringe | 4 | 13 | 3
+I alt | 41 | 92 | 36
+Mål | 60 | 100 | 50
+For each treatment: colored department segments, white booking counts inside segments where readable, neutral dashed remaining portion, dark-blue vertical target marker, target value and actual booked/percentage to the right. One shared department legend underneath. Include “Stiplet ramme = resten op til målet”. Scale the bars properly and preserve bookings above 100%. Editing targets or supported filters updates values and bars immediately. Missing targets must never become zero denominators.
+
+### Sælgere · bookinger i november
+Compact horizontal employee strip as in PDF, not a separate dashboard:
+Linnea 28; Mette 26; Berit 24; Ellen 22; Ditte 21; Camilla 19; Natasja 16; Anna 13.
+All examples are fictional. Allow hiding from Storskærm. Do not imply sellers are configured in an actual licensed CRM.
+
+## 9. PAGE 3 – VALGFRI VISNING
+
+Reproduce the four optional visualizations as a two-by-two layout using original headings, chart types, colors and data. All are accessible in administration even when disabled for Storskærm. All are disabled by default in presentation rotation and separately configurable.
+
+### HVORNÅR FÅR VI FAT I KUNDERNE · FORUNDERSØGELSE
+Recreate the heatmap exactly, with weekdays, two-hour time slots, cell counts, original color treatment and highlighted highest cell. Default period Uge 45. Functional period selector: Dag, Uge, Måned, Valgfri dato.
+Dag | 08–10 | 10–12 | 12–14 | 14–16 | 16–18
+Man | 6 | 14 | 9 | 11 | 3
+Tir | 8 | 16 | 12 | 13 | 4
+Ons | 5 | 11 | 7 | 9 | 2
+Tor | 9 | 18 | 13 | 15 | 5
+Fre | 4 | 9 | 6 | 7 | 2
+Lør | 2 | 5 | 6 | 4 | 1
+Søn | 1 | 3 | 4 | 3 | 1
+Default text: “Bedste tidspunkt: torsdag 10–12 med 18 kontaktede kunder.” Update dynamically. This is a fictional illustration, not an evidence-based recommendation for actual OLCEA operations.
+
+### HVOR KUNDERNE KOMMER FRA · KANAL
+Recreate the donut with 169 bookinger at center and the adjacent channel table.
+Google annoncer | 50
+Meta annoncer | 34
+Henvisning fra læge | 31
+Direkte / organisk | 27
+Telefon | 17
+Andet | 10
+Calculate percentages dynamically; these represent bookings by channel, not total incoming leads. Preserve reference colors, sizing, layout and truthful labels.
+
+### LEDIGE TIDER I ONLINE BOOKING · MOD BOOKET
+Reproduce the compact table and colored department dots:
+Afdeling | Ledige | Booket fra ledige | %
+Aarhus C | 110 | 62 | 56 %
+Odense C | 80 | 38 | 48 %
+Slagelse | 60 | 24 | 40 %
+Aabenraa | 55 | 25 | 45 %
+Ringe | 40 | 20 | 50 %
+“Ledige tider i november: 345 · booket fra ledige: 169 · 49 %”. Do not claim actual booking integration. Keep this capacity snapshot separate from the treatment breakdown where the underlying populations are not established. Preserve its reference figures.
+
+### AFVISNINGSÅRSAGER · FORUNDERSØGELSE · NOVEMBER
+Reproduce the ranked horizontal bars, table and local department filter:
+Ingen interesse i behandlingen | 38
+Ønsker ikke at blive ringet op | 27
+Booket andetsteds | 19
+For langt til afdelingen | 15
+Pris / økonomi | 11
+The PDF states 118 total but listed categories sum to 110. Preserve the five numbers and original visual appearance; account for the eight unclassified demonstration records transparently in a short note or tooltip. Do not silently change the values. Percentages use the appropriate total of 118 when showing all records. Do not claim this discrepancy has been resolved by OLCEA.
+
+## 10. PAGE 4 – INDSTILLINGER: MÅL, FARVER OG AFDELINGER
+
+Recreate the layout of page 4: compact editable tables and original Danish headings Månedsmål, Dagsmål, Afdelingsmål, Regler for farver. Use the original figures:
+Månedsmål: Forundersøgelse linse 60; Forundersøgelse øjenlåg 100; Forundersøgelse øjenlægeundersøgelse 50; Samlet 210.
+Dagsmål: Nye leads kontaktet 20; Booket ind 10.
+Afdelingsmål: Aarhus C 75; Odense C 50; Slagelse 35; Aabenraa 30; Ringe 20; I alt 210. Holstebro and Fredericia configurable with no original target assigned.
+
+Default performance thresholds: green from 90%, yellow from 70%, red below 70%. Original statuses: “god”, “medium”, “ikke god”. Allow relevant per-type and per-department thresholds to be edited. Compute numerical boundaries automatically (target 60 => green 54, yellow 42). Validate ranges, nonnegative goals and threshold ordering. Avoid division by zero. Green does not imply 100% target completion. Use the original status language, not generic new statuses.
+
+On editing targets, update dependent KPI cards, percentages, performance accents and bars immediately in both tabs. Overall treatment target is the sum of treatment targets. Warn when department targets do not sum to the overall target; never silently alter them. Persist changes locally. Where change history is implemented, record previous/new value and timestamp, without claiming an authenticated identity. Include the original department-color settings where applicable. Adapt any “CRM rules” text to indicate a proposed future integration, not a working one.
+
+## 11. PAGE 5 – INDSTILLINGER: TIL OG FRA
+
+Recreate page 5 with original compact section layouts and toggle controls. These settings primarily control Storskærm; statistics remain accessible in administration.
+
+Skærm og rotation: Vis Skærm 1 · Dagsoverblik; Vis Skærm 2 · Månedsoverblik; Automatisk rotation; Rotationsinterval; optional views. Default interval 60 seconds; also allow 2, 5 and 10 minutes. Initial day and month screens enabled; follow reference rotation behavior with immediate pause available.
+
+Dagsoverblik: allow toggling Nye leads i dag, Kontaktet i dag, Ringet til i dag, Booket ind i dag, Ringet til vs. booket, Ringerunde, Afvisningsårsager, Sælger i dag, Forundersøgelse pr. afdeling and Weekendinformation.
+
+Månedsoverblik: allow toggling treatment-specific KPI cards, Samlet, Booket mod mål fordelt på afdeling, department legend, monthly seller overview, relevant capacity and rejection statistics. Keep default monthly layout like page 2; additional analytics remain optional. Follow other relevant page 5 configuration options such as performance colors where meaningful; administrative filters remain accessible, presentation filters are configured separately.
+
+Valgfri visninger: toggle individually Hvornår får vi fat i kunderne; Hvor kunderne kommer fra; Ledige tider mod booket; Afvisningsårsager. Disabled by default on Storskærm.
+
+When disabling a section, reflow remaining content without empty placeholders. Preserve settings after refresh. Do not implement the unspecified 31 other ideas referenced in the PDF.
+
+## 12. LARGE-SCREEN ROTATION AND FULLSCREEN
+
+Support manual/static viewing and automatic rotation among enabled complete views (Skærm 1, Skærm 2, enabled optional visualizations). Never rotate between individual KPI cards. The original 1-minute interval is the default; administrator can pause and change it. If only one view remains enabled, keep it visible. If none, show a clear empty state. Do not rotate administration. Provide discreet presentation controls for fullscreen and manual navigation where needed; do not show the administration sidebar or editing controls. Set separate presentation date/period, Ydelse, Kanal, Afdeling and Sælger in Indstillinger. Any non-default scope should remain visible unobtrusively.
+
+## 13. DATA MODEL AND MAINTAINABILITY
+
+Separate demonstration data, department/seller configuration, shared calculations, target configuration, administrative filters, presentation settings and reusable UI components. Use stable deterministic fixtures. Do not independently hardcode the same KPI in multiple components. Derive consistent totals and percentages from shared relevant datasets; distinguish leads, contact events, call attempts, bookings, rejections and capacity. Use explicit dates and metric populations. Do not infer cross-snapshot relationships absent from the PDF or manufacture incompatible conversions. Preserve the default reference figures, and document any discrepancies and assumptions. For department-specific, service-specific or multi-dimensional filtered targets, only show performance when compatible target allocations exist. For insufficient data, show limitations clearly rather than pretend actual results exist. Keep source data separate enough for later replacement by actual historical August/September data and budget targets.
+
+## 14. PAGE 6 – TECHNICAL QUESTIONS
+
+Page 6 is documentation of future developer questions about CRM fields, call registration, weekend handling, booking integration, employee licensing, real-time updates and open choices. Do not create a user-facing dashboard page for it. Do not assume the CRM has any verified fields or integrations. Do not claim production readiness, live data or cross-device synchronization.
+
+## 15. STRICT SCOPE RESTRICTIONS
+
+No Drift/Ledelse modes, CRM lead profiles, sales pipelines, revenue predictions, additional employee pages or leaderboards, AI assistants, business recommendations, additional treatment categories, unspecified features or external integrations. Do not add interviews or actual business data in this version. We will decide on those later. Preserve the seven departments and three reference services. Keep the application simple and suitable for a non-technical employee. Use short tooltips rather than adding long methodological explanations. All user-facing text must be in natural Danish and as close to the PDF as possible.
+
+## 16. IMPLEMENTATION ORDER AND VALIDATION
+
+Implement directly in the new project, not just a plan or mockup. First recreate page 1 visually, then page 2, then page 3, then settings on pages 4 and 5. Connect shared interactions and presentation route. Compare each view directly against its reference page. Prioritize the original layout and wording before adding complexity. Run available build and TypeScript checks; perform browser tests where possible. Do not claim tests ran if they did not.
+
+Acceptance checks:
+- The default visual appearance, wording and fictional numerical values match pages 1–5, except explicitly documented adaptations.
+- Day and month visualizations retain the original arrangements and proportions.
+- Both modes reuse the same UI components and calculations.
+- Clicking “Storskærm” opens a separate tab and leaves administration open.
+- The presentation has the same KPI cards, tables and graphs, with controls hidden and space used efficiently.
+- Separate administrative/presentation filters work, and all seven departments are selectable without corrupting the reference totals.
+- Editing shared targets/thresholds updates both open tabs; ordinary administration filtering does not affect presentation.
+- Navigation, charts, local filters, period selection, target editing, visibility settings, fullscreen and rotation work; settings persist on refresh.
+- Totals and percentages are internally consistent within their defined datasets; missing data and source inconsistencies are transparent.
+- Default optional views are available in administration but not in presentation rotation.
+- Presentation is checked at 1920 × 1080 and 1280 × 720; type remains readable.
+- No false claims of real CRM, booking, telephone integration or actual employee performance.
+
+## 17. FINAL DELIVERY
+
+Implement the entire application from scratch now. Do not merely provide a proposal or design plan. The completed product should feel like OLCEA's original visual proposal transformed into a working website.
+
+When complete, respond in Danish with: (1) which PDF pages were recreated; (2) how administration works; (3) how Storskærm opens in a separate tab; (4) how synchronization and independent filters work; (5) which settings and interactions are functional; (6) additional fictional data and assumptions; (7) necessary deviations from the PDF; (8) tests actually run and results; (9) remaining limitations.
+
+The primary success criterion is that OLCEA's original PDF and the application look nearly identical when placed side by side. Do not creatively redesign the dashboard. Recreate it, make it functional, and prepare it for later real data integration.
+
+Proceed with OLCEA Dashboard Version 1.0 now.
